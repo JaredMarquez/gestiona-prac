@@ -44,7 +44,7 @@ recogida ()
     dia=`date -d tomorrow +%d`
     mes=`date -d tomorrow +%m`
     crontab -l > tempcron 2>/dev/null
-    echo "0 8 $dia $mes * $ruta $asig $origen $destino $informe" >> tempcron
+    echo "0 8 $dia $mes * $ruta $asig $origen $destino $rinforme" >> tempcron
     crontab tempcron
     rm tempcron
 
@@ -113,7 +113,7 @@ tamano ()
     fecha=`echo $nombre | cut -d'-' -f2 | cut -d'.' -f1`
 
     echo "El fichero generado el día $fecha es $nombre y ocupa $tamano bytes."
-    informe " Consulta de tamaño y fecha de fichero de $asig"
+    informe "Consulta de tamaño y fecha de fichero de $asig"
 
     echo -n "Pulsa Enter para continuar..."
     read pausa
@@ -123,7 +123,7 @@ tamano ()
 cerrar ()
 {
   echo "Finalizando programa..."
-  informe " Cierre del script gestiona-prac.sh"
+  informe "Cierre del script gestiona-prac.sh"
 }
 
 opcion=0
